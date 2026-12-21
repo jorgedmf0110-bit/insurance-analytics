@@ -1,0 +1,17 @@
+Quotes = COUNTROWS(Gold)
+
+Policies = SUM(Gold[won])
+
+Conversion = DIVIDE([Policies], [Quotes])
+
+Written Premium = SUMX(Gold, Gold[won] * Gold[eur])
+
+Average Premium = DIVIDE([Written Premium], [Policies])
+
+Exits = SUM(Gold[lost])
+
+Early Exit Rate = DIVIDE([Exits], [Policies])
+
+Retained Policies = [Policies] - [Exits]
+
+Retained Conversion = DIVIDE([Retained Policies], [Quotes])
